@@ -1,0 +1,28 @@
+# ROMs: copyrighted contents, never distributed
+ROMCHAR0.VHD
+ROMCHAR1.VHD
+ROM_ALICE32K.VHD
+ROM_MONITOR32.VHD
+ROM_VG5000.VHD
+*.coe
+*.mem
+*.mif
+BUILD ROM/
+rom/*
+!rom/README.md
+
+# Vivado
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.dcp
+*.jou
+*.log
+*.str
+*.backup.*
+webtalk*
+usage_statistics_webtalk.*

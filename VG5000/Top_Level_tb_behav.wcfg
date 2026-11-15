@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="Top_Level_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="Top_Level_tb" />
+            <top_module name="define" />
+            <top_module name="ef9345_defines" />
+            <top_module name="glbl" />
+            <top_module name="t80_pack" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="811,638.608844 us"></ZoomStartTime>
+      <ZoomEndTime time="811,665.268845 us"></ZoomEndTime>
+      <Cursor1Time time="811,644.955000 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="131"></NameColumnWidth>
+      <ValueColumnWidth column_width="72"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="26" />
+   <wave_markers>
+      <marker time="16046029614" label="" />
+   </wave_markers>
+   <wvobject fp_name="/Top_Level_tb/UUT/Clk130Mhz" type="logic">
+      <obj_property name="ElementShortName">Clk130Mhz</obj_property>
+      <obj_property name="ObjectShortName">Clk130Mhz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Clk32Mhz" type="logic">
+      <obj_property name="ElementShortName">Clk32Mhz</obj_property>
+      <obj_property name="ObjectShortName">Clk32Mhz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Clk4Mhz" type="logic">
+      <obj_property name="ElementShortName">Clk4Mhz</obj_property>
+      <obj_property name="ObjectShortName">Clk4Mhz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/IORQ_n" type="logic">
+      <obj_property name="ElementShortName">IORQ_n</obj_property>
+      <obj_property name="ObjectShortName">IORQ_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/RFSH_n" type="logic">
+      <obj_property name="ElementShortName">RFSH_n</obj_property>
+      <obj_property name="ObjectShortName">RFSH_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/MREQ_n" type="logic">
+      <obj_property name="ElementShortName">MREQ_n</obj_property>
+      <obj_property name="ObjectShortName">MREQ_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/RD_n" type="logic">
+      <obj_property name="ElementShortName">RD_n</obj_property>
+      <obj_property name="ObjectShortName">RD_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/WR_n" type="logic">
+      <obj_property name="ElementShortName">WR_n</obj_property>
+      <obj_property name="ObjectShortName">WR_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/IRam_wr" type="logic">
+      <obj_property name="ElementShortName">IRam_wr</obj_property>
+      <obj_property name="ObjectShortName">IRam_wr</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/IRam_wr0" type="logic">
+      <obj_property name="ElementShortName">IRam_wr0</obj_property>
+      <obj_property name="ObjectShortName">IRam_wr0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/CS_n" type="logic">
+      <obj_property name="ElementShortName">CS_n</obj_property>
+      <obj_property name="ObjectShortName">CS_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/DS" type="logic">
+      <obj_property name="ElementShortName">DS</obj_property>
+      <obj_property name="ObjectShortName">DS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/XLXI_5/fAS" type="logic">
+      <obj_property name="ElementShortName">fAS</obj_property>
+      <obj_property name="ObjectShortName">fAS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/XLXI_5/fDS" type="logic">
+      <obj_property name="ElementShortName">fDS</obj_property>
+      <obj_property name="ObjectShortName">fDS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/XLXI_5/ASN" type="logic">
+      <obj_property name="ElementShortName">ASN</obj_property>
+      <obj_property name="ObjectShortName">ASN</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/XLXI_5/LCS" type="logic">
+      <obj_property name="ElementShortName">LCS</obj_property>
+      <obj_property name="ObjectShortName">LCS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/XLXI_5/CmdExec" type="logic">
+      <obj_property name="ElementShortName">CmdExec</obj_property>
+      <obj_property name="ObjectShortName">CmdExec</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/DI" type="array">
+      <obj_property name="ElementShortName">DI[7:0]</obj_property>
+      <obj_property name="ObjectShortName">DI[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/XLXI_5/CmdExecEnabled" type="logic">
+      <obj_property name="ElementShortName">CmdExecEnabled</obj_property>
+      <obj_property name="ObjectShortName">CmdExecEnabled</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/DO" type="array">
+      <obj_property name="ElementShortName">DO[7:0]</obj_property>
+      <obj_property name="ObjectShortName">DO[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/A" type="array">
+      <obj_property name="ElementShortName">A[15:0]</obj_property>
+      <obj_property name="ObjectShortName">A[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Qrom" type="array">
+      <obj_property name="ElementShortName">Qrom[7:0]</obj_property>
+      <obj_property name="ObjectShortName">Qrom[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/QIntRam0" type="array">
+      <obj_property name="ElementShortName">QIntRam0[7:0]</obj_property>
+      <obj_property name="ObjectShortName">QIntRam0[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VGA_HSYNC" type="logic">
+      <obj_property name="ElementShortName">VGA_HSYNC</obj_property>
+      <obj_property name="ObjectShortName">VGA_HSYNC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VGA_VSYNC" type="logic">
+      <obj_property name="ElementShortName">VGA_VSYNC</obj_property>
+      <obj_property name="ObjectShortName">VGA_VSYNC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/SynchroFrame" type="logic">
+      <obj_property name="ElementShortName">SynchroFrame</obj_property>
+      <obj_property name="ObjectShortName">SynchroFrame</obj_property>
+   </wvobject>
+</wave_config>
