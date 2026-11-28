@@ -1,9 +1,10 @@
-# Matra Alice 32, Philips VG5000 and Dragon 32 emulation on FPGA
+# Matra Alice 32, Philips VG5000, Dragon 32 and ColecoVision emulation on FPGA
 
 ## The project
 
-This project brings back three home computers of the early 1980s. Two French
-machines are built around the same display processor, the **Thomson EF9345**:
+This project brings back four machines of the early 1980s: three home
+computers and a games console. Two French computers are built around the same
+display processor, the **Thomson EF9345**:
 
 * the **Matra Alice 32**, based on a Motorola **MC6803** microcontroller;
 * the **Philips VG5000**, based on a **Z80**.
@@ -13,13 +14,18 @@ Motorola chip set of its time: a **6809** processor, the **MC6883 SAM**
 (address multiplexer and clock generator) and the **MC6847 VDG** (video
 display generator).
 
+The fourth one, the **ColecoVision** (Coleco, 1982), is a games console built
+around a **Z80**, the **Texas Instruments TMS9928A** video display processor
+and the **SN76489** sound generator.
+
 Each machine is entirely described in VHDL and runs on a single FPGA board.
 The EF9345 is a VHDL core written for this project: it reproduces the behaviour
 of the original chip (AS/DS bus, registers R0 to R7, commands, character
 attributes) and produces an **XGA 1024 x 768 at 60 Hz** picture, which can be
 shown on any VGA monitor. The SAM and the VDG of the Dragon 32 are also VHDL
 cores written for this project; the VDG produces a **VGA 640 x 480 at 60 Hz**
-picture.
+picture. The TMS9928A of the ColecoVision is a VHDL core written for this
+project too, with a **VGA 640 x 480 at 60 Hz** picture.
 
 Around the processor and the display circuit, each machine has:
 
@@ -29,7 +35,9 @@ Around the processor and the display circuit, each machine has:
 * a serial link with a PC, which replaces the tape recorder: programs in tape
   format (`.k7` or `.cas`) are sent from the PC.
 
-The Dragon 32 also uses a **USB mouse as its joystick**.
+The Dragon 32 also uses a **USB mouse as its joystick**. On the ColecoVision,
+the PS/2 keyboard plays the part of the **controller**, and the serial link
+loads the **cartridge** (`.rom` or `.bin` image).
 
 ## Repository branches
 
@@ -40,10 +48,12 @@ The Dragon 32 also uses a **USB mouse as its joystick**.
 | `alice` | The **Matra Alice 32** project: VHDL sources, constraints, simulation and ready-to-load bitstream (`Alice32.bit`) |
 | `vg5000` | The **Philips VG5000** project: VHDL sources, constraints, simulation and ready-to-load bitstream (`VG5000.bit`) |
 | `dragon32` | The **Dragon 32** project: VHDL sources (6809, SAM, VDG, PIAs, mouse), constraints, simulation, ready-to-load bitstream (`Dragon32.bit`) |
-| `gh-pages` | The documentation as a website, published with GitHub Pages: the **EF9345 core** (https://orpigame.github.io/FPGA-Emulator/) and the **Dragon 32 SAM and VDG** (https://orpigame.github.io/FPGA-Emulator/dragon32/) |
+| `colecovision` | The **ColecoVision** project: VHDL sources (Z80, TMS9928A, SN76489, cartridge loader), constraints, simulation, ready-to-load bitstream (`Colecovision.bit`) |
+| `gh-pages` | The documentation as a website, published with GitHub Pages: the **EF9345 core** (https://orpigame.github.io/FPGA-Emulator/), the **Dragon 32 SAM and VDG** (https://orpigame.github.io/FPGA-Emulator/dragon32/) and the **ColecoVision TMS9928A VDP** (https://orpigame.github.io/FPGA-Emulator/colecovision/) |
 
-> **ROMs not included.** The system ROMs of the computers, the EF9345
-> character ROMs and the MC6847 character ROM contain copyrighted data: they
+> **ROMs not included.** The system ROMs of the computers, the ColecoVision
+> BIOS, the EF9345 character ROMs and the MC6847 character ROM contain
+> copyrighted data: they
 > are **not distributed** in this repository. Each branch lists the ROM files to
 > provide, with their entity names and ports, in its own README.
 
@@ -70,6 +80,11 @@ stages, separated by interruptions of months and sometimes years.
   the Dragon 32, built around a 6809 core, a custom MC6883 SAM and an MC6847
   VDG whose first VHDL version dated back to November 2014. A PS/2 mouse
   receiver, used as the joystick, follows in November 2025.
+* **2025: the ColecoVision.** In spring 2025, the project takes on its first
+  games console: the ColecoVision, built around a Z80. Its two dedicated
+  circuits are written for the project: the SN76489 sound generator in March
+  2025 and the TMS9928A video display processor in May 2025; the cartridge
+  loader over the serial link follows in June 2025.
 * **Early 2026: the Matra Alice 32.** A second machine joins the project in
   January and February 2026: the Alice 32, built around an MC6803, reuses the
   same EF9345 core.
@@ -84,21 +99,26 @@ stages, separated by interruptions of months and sometimes years.
   review: the SAM and the VDG are checked against the Motorola datasheets,
   then the display of reverse-video text, the video address sequencing, the
   CPU speed modes (R0 and R1) and the line repeats of the graphics modes are
-  fixed, simulated and validated on the board.
+  fixed, simulated and validated on the board. The ColecoVision follows: its
+  TMS9928A is checked against the behaviour of the original chip, then the
+  sprites, the frame interrupt, the status flags, the undocumented modes, the
+  CPU interface and the palette are fixed, simulated and validated on the
+  board.
 
-Today, the three machines start their original BASIC. The Alice and the
-VG5000 run the games of the period, as shown at the end of this document.
+Today, the three computers start their original BASIC and the ColecoVision
+runs its cartridges. The Alice, the VG5000 and the ColecoVision run the games
+of the period, as shown at the end of this document.
 
 ## Target board: Digilent Basys 3
 
-All three machines run on a Digilent **Basys 3** board.
+All four machines run on a Digilent **Basys 3** board.
 
 | Item | Characteristics |
 |---|---|
 | FPGA | AMD (Xilinx) **Artix-7 XC7A35T-1CPG236C** |
 | Resources | 33,280 logic cells, 1,800 Kb of block RAM (50 x 36 Kb BRAM), 90 DSP slices, 5 clock management tiles |
 | Board clock | 100 MHz oscillator (pin W5) |
-| Internal clocks | Alice and VG5000: 130 MHz for the EF9345 (XGA output), 32 MHz for the processor side; Dragon 32: 50 MHz (VGA pixel clock 25 MHz, E clock 0.89 / 1.79 MHz). All generated by an MMCM |
+| Internal clocks | Alice and VG5000: 130 MHz for the EF9345 (XGA output), 32 MHz for the processor side; Dragon 32: 50 MHz (VGA pixel clock 25 MHz, E clock 0.89 / 1.79 MHz); ColecoVision: 50 MHz (VGA pixel clock 25 MHz, Z80 3.57 MHz). All generated by an MMCM |
 | Power and programming | Micro-USB port, which also provides the serial link with the PC |
 | Development tool | AMD Vivado |
 
@@ -119,12 +139,12 @@ USB host connector (mouse) and the SW0 and SW1 switches, not shown here.*
 | Pmod **JC** | JC1 | K17 | `Ps2_Data` | PS/2 keyboard data |
 | Pmod **JC** | JC3 | N17 | `Ps2_Clk` | PS/2 keyboard clock |
 | Pmod **JC** | JC5 / JC6 | — | GND / VCC 3.3 V | PS/2 module supply |
-| **BTNC** push button (centre) | — | U18 | `Reset` | Reset, Matra Alice and Dragon 32 |
+| **BTNC** push button (centre) | — | U18 | `Reset` | Reset, Matra Alice, Dragon 32 and ColecoVision |
 | **USB host** (USB HID) | — | C17 / B17 | `SCLK_Mouse` / `Dout_Mouse` | USB mouse, Dragon 32 only |
 | **SW0** switch | — | V17 | `sw0` | Sound on / off, Dragon 32 only |
 | **SW1** switch | — | V16 | `sw1` | Joystick (mouse) on / off, Dragon 32 only |
 | **VGA** | — | see below | `rgb`, `VGA_HSYNC_n`, `VGA_VSYNC_n` | Monitor |
-| **Micro-USB** (USB-UART bridge) | — | A18 / B18 | TX / RX | Tape loading from the PC |
+| **Micro-USB** (USB-UART bridge) | — | A18 / B18 | TX / RX | Tape loading from the PC (cartridge loading on the ColecoVision, B18 only) |
 | Clock | — | W5 | `Clk` | 100 MHz |
 
 On the Basys 3 Pmod connectors, pins 1 to 6 form one row and pins 7 to 12 the
@@ -137,7 +157,8 @@ is connected between JA1 and a ground pin of the same connector (JA5 or JA11).
 The processor drives this signal directly: on the Alice, bit 7 written to the
 sound address; on the VG5000, bit 3 written to I/O ports $A0 to $BF. On the
 Dragon 32, it carries the single-bit sound and the 6-bit sound DAC of PIA1;
-switch SW0 turns it on.
+switch SW0 turns it on. On the ColecoVision, it carries the output of the
+SN76489 sound generator (I/O ports $E0 to $FF).
 
 On the Alice, pins JA2 to JA4 are also connected to bits 0 to 2 of port 2 of
 the MC6803. They are not used on the VG5000.
@@ -155,7 +176,10 @@ I/O pins), plugged into pins **JC1 to JC6**:
 | 6 | JC6 | — | 3.3 V |
 
 The FPGA internal pull-up resistors are enabled on both lines. The PS/2
-keyboard is translated into the keyboard matrix of each machine.
+keyboard is translated into the keyboard matrix of each machine. On the
+ColecoVision, it emulates controller 1: the arrows move the joystick, Z (or W)
+and A (or Q) are the left and right fire buttons, and the numeric keypad gives
+the keypad of the controller (see the `colecovision` branch).
 
 ### Reset
 
@@ -164,8 +188,9 @@ keyboard is translated into the keyboard matrix of each machine.
 * **Philips VG5000**: the machine has its own reset mechanism, a two-key
   combination on the keyboard (**Ctrl + Esc** on the PS/2 keyboard), which
   drives the Z80 NMI interrupt for 103 µs. The push button is not used.
-* **Dragon 32**: the **centre push button (BTNC)** resets the clock manager;
-  the whole machine is held in reset until the clock is locked again.
+* **Dragon 32** and **ColecoVision**: the **centre push button (BTNC)** resets
+  the clock manager; the whole machine is held in reset until the clock is
+  locked again.
 
 The other buttons (BTNU, BTND, BTNL and BTNR) are not used.
 
@@ -199,6 +224,10 @@ The Dragon 32 uses the same pins with a **VGA 640 x 480 at 60 Hz** picture
 produces one bit per colour, on the most significant bit of each component;
 the three other bits are held at 1.
 
+The ColecoVision also uses a **VGA 640 x 480 at 60 Hz** picture. Its
+TMS9928A produces 4 bits per component, for the 16 colours of the original
+palette.
+
 ### Serial link (micro-USB)
 
 The micro-USB port of the board includes a USB-UART bridge. The project uses
@@ -214,7 +243,10 @@ microcontroller's internal serial interface). On the VG5000, they are connected
 to a small UART (I/O ports $E0 to $E3). On the Dragon 32, they are connected to
 a small UART at addresses $FFEC to $FFEF, and the tape routines of the system
 ROM are redirected to it; programs in `.CAS` format are loaded with `CLOAD` or
-`CLOADM`.
+`CLOADM`. On the ColecoVision, the receive line goes to a small UART that
+fills the cartridge memory: K7TapeRecorder sends the cartridge image, the Z80
+is held in reset during the transfer, then restarts and the BIOS starts the
+game.
 
 ## Tape loading software: K7TapeRecorder
 
@@ -353,3 +385,49 @@ its Motorola chips:
 
 The operation and timing of the SAM and the VDG are described on the
 documentation website: https://orpigame.github.io/FPGA-Emulator/dragon32/.
+
+## ColecoVision
+
+The ColecoVision project (branch `colecovision`) reproduces the console
+around its three main chips:
+
+* a **Z80** processor at 3.57 MHz, with the 8 KB BIOS, 1 KB of RAM and a
+  32 KB cartridge memory loaded over the serial link;
+* the **TMS9928A** video display processor with its 16 KB of video memory:
+  Graphic I, Graphic II, multicolour and text modes, the undocumented
+  combinations, 32 sprites with four per line, magnification, the early clock
+  bit and the fifth-sprite and coincidence flags, each TMS dot shown as
+  2 x 2 VGA pixels in a centred 512 x 384 window;
+* the **SN76489** sound generator, and a PS/2 keyboard used as the controller.
+
+The operation and timing of the TMS9928A are described on the documentation
+website: https://orpigame.github.io/FPGA-Emulator/colecovision/.
+
+### Start-up screen
+
+![ColecoVision: start-up screen](docs/images/colecovision_1_startup.jpg)
+
+*ColecoVision start-up screen without a cartridge: the BIOS asks to insert
+one. The game is then sent from the PC with K7TapeRecorder.*
+
+### Games
+
+![ColecoVision: Donkey Kong](docs/images/colecovision_2_donkey_kong.jpg)
+
+*Donkey Kong (Coleco, 1982).*
+
+![ColecoVision: Zaxxon](docs/images/colecovision_3_zaxxon.jpg)
+
+*Zaxxon (Coleco, 1982).*
+
+![ColecoVision: BurgerTime](docs/images/colecovision_4_burgertime.jpg)
+
+*BurgerTime (Coleco, 1984).*
+
+![ColecoVision: Galaxian](docs/images/colecovision_5_galaxian.jpg)
+
+*Galaxian (Atarisoft, 1983).*
+
+![ColecoVision: Popeye](docs/images/colecovision_6_popeye.jpg)
+
+*Popeye (Parker Brothers, 1983).*
