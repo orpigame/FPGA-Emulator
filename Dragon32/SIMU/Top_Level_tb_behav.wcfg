@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="Top_Level_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="Top_Level_tb" />
+            <top_module name="define" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="12,372,559.999 ns"></ZoomStartTime>
+      <ZoomEndTime time="12,378,995.000 ns"></ZoomEndTime>
+      <Cursor1Time time="12,375,714.999 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="177"></NameColumnWidth>
+      <ValueColumnWidth column_width="72"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="25" />
+   <wvobject fp_name="/Top_Level_tb/Reset" type="logic">
+      <obj_property name="ElementShortName">Reset</obj_property>
+      <obj_property name="ObjectShortName">Reset</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/Clk" type="logic">
+      <obj_property name="ElementShortName">Clk</obj_property>
+      <obj_property name="ObjectShortName">Clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/CLK50Mhz" type="logic">
+      <obj_property name="ElementShortName">CLK50Mhz</obj_property>
+      <obj_property name="ObjectShortName">CLK50Mhz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/Vga_Clock" type="logic">
+      <obj_property name="ElementShortName">Vga_Clock</obj_property>
+      <obj_property name="ObjectShortName">Vga_Clock</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Cpu_Addr" type="array">
+      <obj_property name="ElementShortName">Cpu_Addr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">Cpu_Addr[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/vma" type="logic">
+      <obj_property name="ElementShortName">vma</obj_property>
+      <obj_property name="ObjectShortName">vma</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/RW" type="logic">
+      <obj_property name="ElementShortName">RW</obj_property>
+      <obj_property name="ObjectShortName">RW</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/an_g" type="logic">
+      <obj_property name="ElementShortName">an_g</obj_property>
+      <obj_property name="ObjectShortName">an_g</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/an_s" type="logic">
+      <obj_property name="ElementShortName">an_s</obj_property>
+      <obj_property name="ObjectShortName">an_s</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/gm0" type="logic">
+      <obj_property name="ElementShortName">gm0</obj_property>
+      <obj_property name="ObjectShortName">gm0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/gm1" type="logic">
+      <obj_property name="ElementShortName">gm1</obj_property>
+      <obj_property name="ObjectShortName">gm1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/gm2" type="logic">
+      <obj_property name="ElementShortName">gm2</obj_property>
+      <obj_property name="ObjectShortName">gm2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Intn_ext" type="logic">
+      <obj_property name="ElementShortName">Intn_ext</obj_property>
+      <obj_property name="ObjectShortName">Intn_ext</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/inv_Char" type="logic">
+      <obj_property name="ElementShortName">inv_Char</obj_property>
+      <obj_property name="ObjectShortName">inv_Char</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU_Addr" type="array">
+      <obj_property name="ElementShortName">VDU_Addr[12:0]</obj_property>
+      <obj_property name="ObjectShortName">VDU_Addr[12:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU_Qout" type="array">
+      <obj_property name="ElementShortName">VDU_Qout[7:0]</obj_property>
+      <obj_property name="ObjectShortName">VDU_Qout[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/VGA_HSYNC" type="logic">
+      <obj_property name="ElementShortName">VGA_HSYNC</obj_property>
+      <obj_property name="ObjectShortName">VGA_HSYNC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/VGA_VSYNC" type="logic">
+      <obj_property name="ElementShortName">VGA_VSYNC</obj_property>
+      <obj_property name="ObjectShortName">VGA_VSYNC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/h_Count" type="other">
+      <obj_property name="ElementShortName">h_Count</obj_property>
+      <obj_property name="ObjectShortName">h_Count</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/v_Count" type="other">
+      <obj_property name="ElementShortName">v_Count</obj_property>
+      <obj_property name="ObjectShortName">v_Count</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/LimitDisplay" type="logic">
+      <obj_property name="ElementShortName">LimitDisplay</obj_property>
+      <obj_property name="ObjectShortName">LimitDisplay</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/Border" type="logic">
+      <obj_property name="ElementShortName">Border</obj_property>
+      <obj_property name="ObjectShortName">Border</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/PixelOn" type="logic">
+      <obj_property name="ElementShortName">PixelOn</obj_property>
+      <obj_property name="ObjectShortName">PixelOn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/hToggle" type="logic">
+      <obj_property name="ElementShortName">hToggle</obj_property>
+      <obj_property name="ObjectShortName">hToggle</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/vToggle" type="logic">
+      <obj_property name="ElementShortName">vToggle</obj_property>
+      <obj_property name="ObjectShortName">vToggle</obj_property>
+   </wvobject>
+</wave_config>

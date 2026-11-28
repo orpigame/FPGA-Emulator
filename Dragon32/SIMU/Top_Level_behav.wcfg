@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="Top_Level_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="Top_Level_tb" />
+            <top_module name="define" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.002884999 ms"></ZoomStartTime>
+      <ZoomEndTime time="26.982885000 ms"></ZoomEndTime>
+      <Cursor1Time time="13.822884999 ms"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="115"></NameColumnWidth>
+      <ValueColumnWidth column_width="72"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="29" />
+   <wvobject fp_name="/Top_Level_tb/UUT/Clk" type="logic">
+      <obj_property name="ElementShortName">Clk</obj_property>
+      <obj_property name="ObjectShortName">Clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/CLK50Mhz" type="logic">
+      <obj_property name="ElementShortName">CLK50Mhz</obj_property>
+      <obj_property name="ObjectShortName">CLK50Mhz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/E" type="logic">
+      <obj_property name="ElementShortName">E</obj_property>
+      <obj_property name="ObjectShortName">E</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/vma" type="logic">
+      <obj_property name="ElementShortName">vma</obj_property>
+      <obj_property name="ObjectShortName">vma</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/rw" type="logic">
+      <obj_property name="ElementShortName">rw</obj_property>
+      <obj_property name="ObjectShortName">rw</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/addr" type="array">
+      <obj_property name="ElementShortName">addr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">addr[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/data_out" type="array">
+      <obj_property name="ElementShortName">data_out[7:0]</obj_property>
+      <obj_property name="ObjectShortName">data_out[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/data_in" type="array">
+      <obj_property name="ElementShortName">data_in[7:0]</obj_property>
+      <obj_property name="ObjectShortName">data_in[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Wr_Ram" type="logic">
+      <obj_property name="ElementShortName">Wr_Ram</obj_property>
+      <obj_property name="ObjectShortName">Wr_Ram</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/QRam" type="array">
+      <obj_property name="ElementShortName">QRam[7:0]</obj_property>
+      <obj_property name="ObjectShortName">QRam[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Qrom" type="array">
+      <obj_property name="ElementShortName">Qrom[7:0]</obj_property>
+      <obj_property name="ObjectShortName">Qrom[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/QVDU_Out" type="array">
+      <obj_property name="ElementShortName">QVDU_Out[7:0]</obj_property>
+      <obj_property name="ObjectShortName">QVDU_Out[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/hToggle" type="logic">
+      <obj_property name="ElementShortName">hToggle</obj_property>
+      <obj_property name="ObjectShortName">hToggle</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/vToggle" type="logic">
+      <obj_property name="ElementShortName">vToggle</obj_property>
+      <obj_property name="ObjectShortName">vToggle</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/HorPixelCnt" type="other">
+      <obj_property name="ElementShortName">HorPixelCnt</obj_property>
+      <obj_property name="ObjectShortName">HorPixelCnt</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/LineCounter" type="other">
+      <obj_property name="ElementShortName">LineCounter</obj_property>
+      <obj_property name="ObjectShortName">LineCounter</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/NbrOfLine" type="other">
+      <obj_property name="ElementShortName">NbrOfLine</obj_property>
+      <obj_property name="ObjectShortName">NbrOfLine</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU_Addr" type="array">
+      <obj_property name="ElementShortName">VDU_Addr[12:0]</obj_property>
+      <obj_property name="ObjectShortName">VDU_Addr[12:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/HS_n0" type="logic">
+      <obj_property name="ElementShortName">HS_n0</obj_property>
+      <obj_property name="ObjectShortName">HS_n0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Custom_SAM/TopSync" type="logic">
+      <obj_property name="ElementShortName">TopSync</obj_property>
+      <obj_property name="ObjectShortName">TopSync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Custom_SAM/TypeSync" type="logic">
+      <obj_property name="ElementShortName">TypeSync</obj_property>
+      <obj_property name="ObjectShortName">TypeSync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Custom_SAM/VDU_Address" type="array">
+      <obj_property name="ElementShortName">VDU_Address[12:0]</obj_property>
+      <obj_property name="ObjectShortName">VDU_Address[12:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/ADDRA" type="array">
+      <obj_property name="ElementShortName">ADDRA[15:0]</obj_property>
+      <obj_property name="ObjectShortName">ADDRA[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Custom_SAM/LineCounter" type="other">
+      <obj_property name="ElementShortName">LineCounter</obj_property>
+      <obj_property name="ObjectShortName">LineCounter</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Custom_SAM/LineOffset" type="array">
+      <obj_property name="ElementShortName">LineOffset[12:0]</obj_property>
+      <obj_property name="ObjectShortName">LineOffset[12:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Custom_SAM/C_LineCounter" type="other">
+      <obj_property name="ElementShortName">C_LineCounter</obj_property>
+      <obj_property name="ObjectShortName">C_LineCounter</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/h_Count" type="other">
+      <obj_property name="ElementShortName">h_Count</obj_property>
+      <obj_property name="ObjectShortName">h_Count</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/VDU/Controller/v_Count" type="other">
+      <obj_property name="ElementShortName">v_Count</obj_property>
+      <obj_property name="ObjectShortName">v_Count</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Custom_SAM/horizontalCnt" type="other">
+      <obj_property name="ElementShortName">horizontalCnt</obj_property>
+      <obj_property name="ObjectShortName">horizontalCnt</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,29 @@
+# ROMs: copyrighted contents, never distributed
+ROM.VHD
+ROM_MONITOR.VHD
+VDU_ROM.VHD
+CharROM.*
+*.coe
+*.mem
+*.mif
+*.bin
+BUILD ROM/
+rom/*
+!rom/README.md
+
+# Vivado
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/
+*.dcp
+*.jou
+*.log
+*.str
+*.backup.*
+webtalk*
+usage_statistics_webtalk.*
