@@ -1,16 +1,24 @@
-# EF9345 core documentation (website)
+# Documentation website
 
-This branch holds the website of the EF9345 core documentation, published
-with GitHub Pages:
+This branch holds the documentation website of the project, published with
+GitHub Pages:
 
-**https://orpigame.github.io/FPGA-Emulator/**
+* **https://orpigame.github.io/FPGA-Emulator/**: the EF9345 core
+  documentation. It describes the operation and timing of the EF9345 VHDL
+  core: architecture, 130 MHz clocking, XGA timing, video memory, CPU
+  interface, command engine, display pipelines, character generator and list
+  of fixes.
+* **https://orpigame.github.io/FPGA-Emulator/dragon32/**: the Dragon 32 SAM
+  and VDG documentation. It describes the operation and timing of the MC6883
+  SAM and MC6847 VDG VHDL implementations: architecture, clocks and CPU
+  speeds, VGA timing, display modes, video address counter, sync detection,
+  interrupts and list of fixes.
 
-It describes the operation and timing of the EF9345 VHDL core: architecture,
-130 MHz clocking, XGA timing, video memory, CPU interface, command engine,
-display pipelines, character generator and list of fixes.
+Contents:
 
-* `index.html`: the documentation page;
-* `figures/`: its diagrams.
+* `index.html` and `figures/`: the EF9345 core documentation;
+* `dragon32/index.html` and `dragon32/figures/`: the Dragon 32 SAM and VDG
+  documentation.
 
-The VHDL core itself is in the `vdu` branch, with the same documentation as a
-PDF (`doc/EF9345 core - operation.pdf`).
+The VHDL sources are in the `vdu` branch (EF9345 core, with the same
+documentation as a PDF) and in the `dragon32` branch (Dragon 32).
