@@ -1,26 +1,35 @@
-# Matra Alice 32 and Philips VG5000 emulation on FPGA
+# Matra Alice 32, Philips VG5000 and Dragon 32 emulation on FPGA
 
 ## The project
 
-This project brings back two French home computers of the early 1980s, both
-built around the same display processor, the **Thomson EF9345**:
+This project brings back three home computers of the early 1980s. Two French
+machines are built around the same display processor, the **Thomson EF9345**:
 
 * the **Matra Alice 32**, based on a Motorola **MC6803** microcontroller;
 * the **Philips VG5000**, based on a **Z80**.
+
+The third one, the **Dragon 32** (Dragon Data, 1982), is built around the
+Motorola chip set of its time: a **6809** processor, the **MC6883 SAM**
+(address multiplexer and clock generator) and the **MC6847 VDG** (video
+display generator).
 
 Each machine is entirely described in VHDL and runs on a single FPGA board.
 The EF9345 is a VHDL core written for this project: it reproduces the behaviour
 of the original chip (AS/DS bus, registers R0 to R7, commands, character
 attributes) and produces an **XGA 1024 x 768 at 60 Hz** picture, which can be
-shown on any VGA monitor.
+shown on any VGA monitor. The SAM and the VDG of the Dragon 32 are also VHDL
+cores written for this project; the VDG produces a **VGA 640 x 480 at 60 Hz**
+picture.
 
-Around the processor and the EF9345, each machine has:
+Around the processor and the display circuit, each machine has:
 
 * its original ROM and its RAM, in the FPGA internal memory;
 * a PS/2 keyboard, translated into the keyboard matrix of the machine;
 * a buzzer for sound;
 * a serial link with a PC, which replaces the tape recorder: programs in tape
-  format (`.k7`) are sent from the PC.
+  format (`.k7` or `.cas`) are sent from the PC.
+
+The Dragon 32 also uses a **USB mouse as its joystick**.
 
 ## Repository branches
 
@@ -30,12 +39,13 @@ Around the processor and the EF9345, each machine has:
 | `vdu` | The **EF9345** VHDL core and its documentation |
 | `alice` | The **Matra Alice 32** project: VHDL sources, constraints, simulation and ready-to-load bitstream (`Alice32.bit`) |
 | `vg5000` | The **Philips VG5000** project: VHDL sources, constraints, simulation and ready-to-load bitstream (`VG5000.bit`) |
-| `gh-pages` | The **EF9345 core documentation** as a website, published with GitHub Pages: https://orpigame.github.io/FPGA-Emulator/ |
+| `dragon32` | The **Dragon 32** project: VHDL sources (6809, SAM, VDG, PIAs, mouse), constraints, simulation, ready-to-load bitstream (`Dragon32.bit`) |
+| `gh-pages` | The documentation as a website, published with GitHub Pages: the **EF9345 core** (https://orpigame.github.io/FPGA-Emulator/) and the **Dragon 32 SAM and VDG** (https://orpigame.github.io/FPGA-Emulator/dragon32/) |
 
-> **ROMs not included.** The system ROMs of both computers and the EF9345
-> character ROMs contain copyrighted data: they are **not distributed** in this
-> repository. Each branch lists the ROM files to provide, with their entity
-> names and ports, in its own README.
+> **ROMs not included.** The system ROMs of the computers, the EF9345
+> character ROMs and the MC6847 character ROM contain copyrighted data: they
+> are **not distributed** in this repository. Each branch lists the ROM files to
+> provide, with their entity names and ports, in its own README.
 
 ## Project history
 
@@ -56,6 +66,10 @@ stages, separated by interruptions of months and sometimes years.
 * **The long pauses.** The project was then set aside several times, for months
   and sometimes years. Each restart meant going back into a design whose
   details had faded with time.
+* **2025: the Dragon 32.** In April 2025, a third machine joins the project:
+  the Dragon 32, built around a 6809 core, a custom MC6883 SAM and an MC6847
+  VDG whose first VHDL version dated back to November 2014. A PS/2 mouse
+  receiver, used as the joystick, follows in November 2025.
 * **Early 2026: the Matra Alice 32.** A second machine joins the project in
   January and February 2026: the Alice 32, built around an MC6803, reuses the
   same EF9345 core.
@@ -66,21 +80,25 @@ stages, separated by interruptions of months and sometimes years.
   Busy flag and status reading, display of the MAT register. Each fix is
   validated by dedicated test programs run on the machines and by simulation
   benches of the complete core, then checked again with the original Alice and
-  VG5000 software.
+  VG5000 software. At the end of the month, the Dragon 32 gets the same
+  review: the SAM and the VDG are checked against the Motorola datasheets,
+  then the display of reverse-video text, the video address sequencing, the
+  CPU speed modes (R0 and R1) and the line repeats of the graphics modes are
+  fixed, simulated and validated on the board.
 
-Today, both machines start their original BASIC and run the games of the
-period, as shown at the end of this document.
+Today, the three machines start their original BASIC. The Alice and the
+VG5000 run the games of the period, as shown at the end of this document.
 
 ## Target board: Digilent Basys 3
 
-Both machines run on a Digilent **Basys 3** board.
+All three machines run on a Digilent **Basys 3** board.
 
 | Item | Characteristics |
 |---|---|
 | FPGA | AMD (Xilinx) **Artix-7 XC7A35T-1CPG236C** |
 | Resources | 33,280 logic cells, 1,800 Kb of block RAM (50 x 36 Kb BRAM), 90 DSP slices, 5 clock management tiles |
 | Board clock | 100 MHz oscillator (pin W5) |
-| Internal clocks | 130 MHz for the EF9345 (XGA output), 32 MHz for the processor side, generated by an MMCM |
+| Internal clocks | Alice and VG5000: 130 MHz for the EF9345 (XGA output), 32 MHz for the processor side; Dragon 32: 50 MHz (VGA pixel clock 25 MHz, E clock 0.89 / 1.79 MHz). All generated by an MMCM |
 | Power and programming | Micro-USB port, which also provides the serial link with the PC |
 | Development tool | AMD Vivado |
 
@@ -89,7 +107,8 @@ Both machines run on a Digilent **Basys 3** board.
 ![Basys 3 board and project connections](docs/images/basys3_connections.png)
 
 *Schematic view of the board (not to scale) with the buzzer, the PS/2 module,
-the VGA monitor, the PC link and the reset button.*
+the VGA monitor, the PC link and the reset button. The Dragon 32 also uses the
+USB host connector (mouse) and the SW0 and SW1 switches, not shown here.*
 
 ### Summary
 
@@ -100,7 +119,10 @@ the VGA monitor, the PC link and the reset button.*
 | Pmod **JC** | JC1 | K17 | `Ps2_Data` | PS/2 keyboard data |
 | Pmod **JC** | JC3 | N17 | `Ps2_Clk` | PS/2 keyboard clock |
 | Pmod **JC** | JC5 / JC6 | — | GND / VCC 3.3 V | PS/2 module supply |
-| **BTNC** push button (centre) | — | U18 | `Reset` | Reset, Matra Alice only |
+| **BTNC** push button (centre) | — | U18 | `Reset` | Reset, Matra Alice and Dragon 32 |
+| **USB host** (USB HID) | — | C17 / B17 | `SCLK_Mouse` / `Dout_Mouse` | USB mouse, Dragon 32 only |
+| **SW0** switch | — | V17 | `sw0` | Sound on / off, Dragon 32 only |
+| **SW1** switch | — | V16 | `sw1` | Joystick (mouse) on / off, Dragon 32 only |
 | **VGA** | — | see below | `rgb`, `VGA_HSYNC_n`, `VGA_VSYNC_n` | Monitor |
 | **Micro-USB** (USB-UART bridge) | — | A18 / B18 | TX / RX | Tape loading from the PC |
 | Clock | — | W5 | `Clk` | 100 MHz |
@@ -113,7 +135,9 @@ other; in each row, pin 5 (or 11) is ground and pin 6 (or 12) is 3.3 V.
 Sound is output on pin **JA1** (FPGA pin J1), at 3.3 V logic level. The buzzer
 is connected between JA1 and a ground pin of the same connector (JA5 or JA11).
 The processor drives this signal directly: on the Alice, bit 7 written to the
-sound address; on the VG5000, bit 3 written to I/O ports $A0 to $BF.
+sound address; on the VG5000, bit 3 written to I/O ports $A0 to $BF. On the
+Dragon 32, it carries the single-bit sound and the 6-bit sound DAC of PIA1;
+switch SW0 turns it on.
 
 On the Alice, pins JA2 to JA4 are also connected to bits 0 to 2 of port 2 of
 the MC6803. They are not used on the VG5000.
@@ -140,8 +164,18 @@ keyboard is translated into the keyboard matrix of each machine.
 * **Philips VG5000**: the machine has its own reset mechanism, a two-key
   combination on the keyboard (**Ctrl + Esc** on the PS/2 keyboard), which
   drives the Z80 NMI interrupt for 103 µs. The push button is not used.
+* **Dragon 32**: the **centre push button (BTNC)** resets the clock manager;
+  the whole machine is held in reset until the clock is locked again.
 
 The other buttons (BTNU, BTND, BTNL and BTNR) are not used.
+
+### USB mouse (Dragon 32)
+
+On the Dragon 32, a **USB mouse** is plugged into the **USB host connector** of
+the board. The board microcontroller presents it to the FPGA as a PS/2 mouse
+(pins C17 and B17). The mouse replaces the right joystick: its movements set
+the position read by `JOYSTK(0)` and `JOYSTK(1)`, and its two buttons are the
+fire buttons. Switch SW1 turns the joystick input on.
 
 ### VGA output
 
@@ -160,6 +194,11 @@ negative sync pulses).
 The EF9345 produces only one bit per colour (8 colours): it is carried by the
 most significant bit of each component (in bold).
 
+The Dragon 32 uses the same pins with a **VGA 640 x 480 at 60 Hz** picture
+(25 MHz pixel clock, 31.25 kHz line rate, negative sync pulses). Its VDG also
+produces one bit per colour, on the most significant bit of each component;
+the three other bits are held at 1.
+
 ### Serial link (micro-USB)
 
 The micro-USB port of the board includes a USB-UART bridge. The project uses
@@ -172,15 +211,18 @@ machine.
 
 On the Alice, these two lines are bits 3 and 4 of port 2 of the MC6803 (the
 microcontroller's internal serial interface). On the VG5000, they are connected
-to a small UART (I/O ports $E0 to $E3).
+to a small UART (I/O ports $E0 to $E3). On the Dragon 32, they are connected to
+a small UART at addresses $FFEC to $FFEF, and the tape routines of the system
+ROM are redirected to it; programs in `.CAS` format are loaded with `CLOAD` or
+`CLOADM`.
 
 ## Tape loading software: K7TapeRecorder
 
 **K7TapeRecorder** is a Windows application written by D. Laurens (in Delphi).
 The executable is in `tools/K7TapeRecorder/K7TapeRecorder.exe`.
 It replaces the tape recorder for **all of his FPGA computer emulations**, not
-only the Alice and the VG5000: the PC plays the part of the cassette, and the
-programs travel over the USB serial link of the board.
+only the Alice, the VG5000 and the Dragon 32: the PC plays the part of the
+cassette, and the programs travel over the USB serial link of the board.
 
 ### Supported machines
 
@@ -293,3 +335,21 @@ once.
 ![VG5000: Machaon](docs/images/vg5000_5_machaon.jpg)
 
 *Machaon.*
+
+## Dragon 32
+
+The Dragon 32 project (branch `dragon32`) reproduces the original board around
+its Motorola chips:
+
+* a **6809** processor, at 0.89 MHz or 1.79 MHz with the SAM speed-up pokes;
+* the **MC6883 SAM**, which generates the E clock, decodes the memory map and
+  keeps the video address counter, following the DA0 output of the VDG as on
+  the original machine;
+* the **MC6847 VDG** in all its modes (text with reverse video, semigraphics 4
+  and 6, the eight graphics modes from CG1 to RG6), each VDG dot shown as
+  2 x 2 VGA pixels in a centred 512 x 384 window;
+* two **MC6821 PIAs**, 32 KB of RAM, a PS/2 keyboard, a USB mouse used as the
+  joystick, the sound DAC and tape loading over the serial link.
+
+The operation and timing of the SAM and the VDG are described on the
+documentation website: https://orpigame.github.io/FPGA-Emulator/dragon32/.
