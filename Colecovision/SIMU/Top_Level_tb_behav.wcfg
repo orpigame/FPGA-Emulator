@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="Top_Level_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="Top_Level_tb" />
+            <top_module name="define" />
+            <top_module name="glbl" />
+            <top_module name="t80_pack" />
+            <top_module name="tms9928a_constant" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="1,072.784999 us"></ZoomStartTime>
+      <ZoomEndTime time="1,722.285000 us"></ZoomEndTime>
+      <Cursor1Time time="1,430.284999 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="165"></NameColumnWidth>
+      <ValueColumnWidth column_width="72"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="30" />
+   <wvobject fp_name="/Top_Level_tb/UUT/TMS9928A_VDU/Clk" type="logic">
+      <obj_property name="ElementShortName">Clk</obj_property>
+      <obj_property name="ObjectShortName">Clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/CLKCpu" type="logic">
+      <obj_property name="ElementShortName">CLKCpu</obj_property>
+      <obj_property name="ObjectShortName">CLKCpu</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/A" type="array">
+      <obj_property name="ElementShortName">A[15:0]</obj_property>
+      <obj_property name="ObjectShortName">A[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/DO" type="array">
+      <obj_property name="ElementShortName">DO[7:0]</obj_property>
+      <obj_property name="ObjectShortName">DO[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/TMS9928A_VDU/WEA" type="array">
+      <obj_property name="ElementShortName">WEA[0:0]</obj_property>
+      <obj_property name="ObjectShortName">WEA[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/TMS9928A_VDU/ADDRA" type="array">
+      <obj_property name="ElementShortName">ADDRA[13:0]</obj_property>
+      <obj_property name="ObjectShortName">ADDRA[13:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/TMS9928A_VDU/Mode" type="logic">
+      <obj_property name="ElementShortName">Mode</obj_property>
+      <obj_property name="ObjectShortName">Mode</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/TMS9928A_VDU/CSW_n" type="logic">
+      <obj_property name="ElementShortName">CSW_n</obj_property>
+      <obj_property name="ObjectShortName">CSW_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/TMS9928A_VDU/CSR_n" type="logic">
+      <obj_property name="ElementShortName">CSR_n</obj_property>
+      <obj_property name="ObjectShortName">CSR_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/WE_n" type="logic">
+      <obj_property name="ElementShortName">WE_n</obj_property>
+      <obj_property name="ObjectShortName">WE_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/SEL" type="array">
+      <obj_property name="ElementShortName">SEL[2:0]</obj_property>
+      <obj_property name="ObjectShortName">SEL[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/C" type="array">
+      <obj_property name="ElementShortName">C[1:0]</obj_property>
+      <obj_property name="ObjectShortName">C[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Tone1Freq" type="array">
+      <obj_property name="ElementShortName">Tone1Freq[9:0]</obj_property>
+      <obj_property name="ObjectShortName">Tone1Freq[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Tone2Freq" type="array">
+      <obj_property name="ElementShortName">Tone2Freq[9:0]</obj_property>
+      <obj_property name="ObjectShortName">Tone2Freq[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Tone3Freq" type="array">
+      <obj_property name="ElementShortName">Tone3Freq[9:0]</obj_property>
+      <obj_property name="ObjectShortName">Tone3Freq[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/FB" type="logic">
+      <obj_property name="ElementShortName">FB</obj_property>
+      <obj_property name="ObjectShortName">FB</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Tone1Attenuation" type="array">
+      <obj_property name="ElementShortName">Tone1Attenuation[3:0]</obj_property>
+      <obj_property name="ObjectShortName">Tone1Attenuation[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Tone2Attenuation" type="array">
+      <obj_property name="ElementShortName">Tone2Attenuation[3:0]</obj_property>
+      <obj_property name="ObjectShortName">Tone2Attenuation[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Tone3Attenuation" type="array">
+      <obj_property name="ElementShortName">Tone3Attenuation[3:0]</obj_property>
+      <obj_property name="ObjectShortName">Tone3Attenuation[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/NoiseAttenuation" type="array">
+      <obj_property name="ElementShortName">NoiseAttenuation[3:0]</obj_property>
+      <obj_property name="ObjectShortName">NoiseAttenuation[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Ready" type="logic">
+      <obj_property name="ElementShortName">Ready</obj_property>
+      <obj_property name="ObjectShortName">Ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/FreqClock" type="logic">
+      <obj_property name="ElementShortName">FreqClock</obj_property>
+      <obj_property name="ObjectShortName">FreqClock</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Freq1" type="logic">
+      <obj_property name="ElementShortName">Freq1</obj_property>
+      <obj_property name="ObjectShortName">Freq1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Freq2" type="logic">
+      <obj_property name="ElementShortName">Freq2</obj_property>
+      <obj_property name="ObjectShortName">Freq2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Freq3" type="logic">
+      <obj_property name="ElementShortName">Freq3</obj_property>
+      <obj_property name="ObjectShortName">Freq3</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/NoiseClock" type="logic">
+      <obj_property name="ElementShortName">NoiseClock</obj_property>
+      <obj_property name="ObjectShortName">NoiseClock</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Freq4" type="logic">
+      <obj_property name="ElementShortName">Freq4</obj_property>
+      <obj_property name="ObjectShortName">Freq4</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/m_RNG" type="array">
+      <obj_property name="ElementShortName">m_RNG[15:0]</obj_property>
+      <obj_property name="ObjectShortName">m_RNG[15:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/Deleyaed_Tone" type="logic">
+      <obj_property name="ElementShortName">Deleyaed_Tone</obj_property>
+      <obj_property name="ObjectShortName">Deleyaed_Tone</obj_property>
+   </wvobject>
+   <wvobject fp_name="/Top_Level_tb/UUT/Audio/A_OUT" type="logic">
+      <obj_property name="ElementShortName">A_OUT</obj_property>
+      <obj_property name="ObjectShortName">A_OUT</obj_property>
+   </wvobject>
+</wave_config>
