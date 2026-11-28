@@ -13,12 +13,21 @@ GitHub Pages:
   SAM and MC6847 VDG VHDL implementations: architecture, clocks and CPU
   speeds, VGA timing, display modes, video address counter, sync detection,
   interrupts and list of fixes.
+* **https://orpigame.github.io/FPGA-Emulator/colecovision/**: the ColecoVision
+  TMS9928A VDP documentation. It describes the operation and timing of the
+  TMS9928A VHDL implementation: architecture, clocks, VGA timing, CPU
+  interface and read-ahead buffer, video memory tables, display modes, line
+  computation, sprites, palette, frame interrupt, verification and list of
+  fixes.
 
 Contents:
 
 * `index.html` and `figures/`: the EF9345 core documentation;
 * `dragon32/index.html` and `dragon32/figures/`: the Dragon 32 SAM and VDG
-  documentation.
+  documentation;
+* `colecovision/index.html` and `colecovision/figures/`: the ColecoVision
+  TMS9928A VDP documentation.
 
 The VHDL sources are in the `vdu` branch (EF9345 core, with the same
-documentation as a PDF) and in the `dragon32` branch (Dragon 32).
+documentation as a PDF), in the `dragon32` branch (Dragon 32) and in the
+`colecovision` branch (ColecoVision).
