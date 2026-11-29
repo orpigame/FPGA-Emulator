@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hector sound generator for FPGA</title>
+<meta name="description" content="Hector sound generator for FPGA — SN76477 and 1-bit sound: wiring, model and VHDL implementation of the Texas Instruments SN76477 sound generator and of the 1-bit sound of the Micronique Hector I, HR+, HRX, MX40 and MX80.">
+<style>
+  :root { --fg:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#ffffff; --bg2:#f6f8fa; --accent:#0969da; --code:#eff1f3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e6edf3; --muted:#9198a1; --line:#3d444d; --bg:#0d1117; --bg2:#151b23; --accent:#4493f8; --code:#262c36; }
+    figure img { background:#fff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 16px; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  .wrap { display:grid; grid-template-columns: 290px minmax(0,1fr); max-width:1280px; margin:0 auto; }
+  nav { position:sticky; top:0; height:100vh; overflow-y:auto; padding:24px 16px; border-right:1px solid var(--line); font-size:14px; background:var(--bg2); }
+  nav .t { font-weight:600; margin:0 0 12px; }
+  nav a { display:block; color:var(--fg); text-decoration:none; padding:3px 6px; border-radius:6px; }
+  nav a:hover { background:var(--line); }
+  nav a.n3 { padding-left:20px; color:var(--muted); font-size:13px; }
+  main { padding:32px 48px 80px; min-width:0; }
+  header h1 { font-size:32px; line-height:1.25; margin:0 0 8px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  header p { color:var(--muted); margin:0 0 24px; font-style:italic; }
+  h2 { font-size:24px; margin:40px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  h3 { font-size:19px; margin:28px 0 12px; }
+  h4 { font-size:16px; margin:24px 0 8px; }
+  p, ul, ol { margin:0 0 16px; }
+  li { margin:4px 0; }
+  a { color:var(--accent); }
+  code { font:85% ui-monospace,SFMono-Regular,Consolas,monospace; background:var(--code); padding:.15em .35em; border-radius:4px; }
+  pre { background:var(--code); padding:12px 16px; border-radius:6px; overflow-x:auto; margin:0 0 16px; }
+  pre code { background:none; padding:0; font-size:13px; }
+  .table { overflow-x:auto; margin:0 0 16px; }
+  table { border-collapse:collapse; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:6px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--bg2); font-weight:600; }
+  tbody tr:nth-child(2n) { background:var(--bg2); }
+  td audio { height:32px; vertical-align:middle; max-width:100%; }
+  figure { margin:24px 0; text-align:center; }
+  figure img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--muted); font-size:14px; font-style:italic; margin-top:8px; }
+  footer { color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:48px; padding-top:16px; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; }
+    nav { position:static; height:auto; border-right:none; border-bottom:1px solid var(--line); }
+    main { padding:24px 16px 64px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents"><p class="t">Contents</p>
+<a class="n2" href="#1-purpose-and-scope">1. Purpose and scope</a>
+<a class="n2" href="#2-overview">2. Overview</a>
+<a class="n2" href="#3-control-by-the-z80">3. Control by the Z80</a>
+<a class="n3" href="#3-1-registers-au0-to-au15">3.1 Registers Au0 to Au15</a>
+<a class="n3" href="#3-2-controlled-components">3.2 Controlled components</a>
+<a class="n3" href="#3-3-mixer-and-1-bit-sound">3.3 Mixer and 1-bit sound</a>
+<a class="n2" href="#4-the-sn76477">4. The SN76477</a>
+<a class="n3" href="#4-1-super-low-frequency-oscillator-slf">4.1 Super-low-frequency oscillator (SLF)</a>
+<a class="n3" href="#4-2-voltage-controlled-oscillator-vco">4.2 Voltage-controlled oscillator (VCO)</a>
+<a class="n3" href="#4-3-noise">4.3 Noise</a>
+<a class="n3" href="#4-4-mixer">4.4 Mixer</a>
+<a class="n3" href="#4-5-envelopes-attack-and-decay">4.5 Envelopes, attack and decay</a>
+<a class="n3" href="#4-6-output-stage">4.6 Output stage</a>
+<a class="n2" href="#5-vhdl-implementation">5. VHDL implementation</a>
+<a class="n3" href="#5-1-arithmetic">5.1 Arithmetic</a>
+<a class="n3" href="#5-2-computation-in-eight-steps">5.2 Computation in eight steps</a>
+<a class="n3" href="#5-3-output-to-the-buzzer">5.3 Output to the buzzer</a>
+<a class="n2" href="#6-integration-into-the-machines">6. Integration into the machines</a>
+<a class="n2" href="#7-verification">7. Verification</a>
+<a class="n3" href="#7-1-simulation">7.1 Simulation</a>
+<a class="n3" href="#7-2-synthesis-and-board">7.2 Synthesis and board</a>
+<a class="n2" href="#8-sound-files">8. Sound files</a>
+<a class="n2" href="#9-differences-and-hypotheses">9. Differences and hypotheses</a>
+</nav>
+<main>
+<header><h1>Hector sound generator for FPGA — SN76477 and 1-bit sound</h1><p>VHDL implementation of the sound of the Micronique machines (Hector I, HR+, HRX, MX40, MX80): SN76477.vhd and HectorSound.vhd, written and integrated on 29 November 2026, checked in simulation, by Vivado's timing analysis and on the board.</p></header>
+<h2 id="1-purpose-and-scope">1. Purpose and scope</h2>
+<p>The Hector machines produce their sound in two ways: a <strong>Texas Instruments SN76477</strong> complex sound generator, whose external components a program sets through 16 control bits, and a <strong>1-bit sound</strong> taken from one bit of colour register B. When the machines were ported to VHDL, the SN76477 was left aside, with no machine to compare against, and the <code>Tone</code> pin stayed at 0. This document describes its implementation: the Hector wiring read on the schematic, the chip model, the output to a passive buzzer, the integration into the five machines and the verification.</p>
+<div class="table"><table><thead><tr><th>File</th><th>Lines</th><th>Role</th></tr></thead><tbody><tr><td><code>VHDL core/SN76477/SN76477.vhd</code></td><td>433</td><td>Chip model: SLF, VCO, noise, mixer, envelopes, output stage</td></tr><tr><td><code>VHDL core/SN76477/HectorSound.vhd</code></td><td>429</td><td>Hector wiring: Au0-Au15 registers, switched components, 1-bit sound, buzzer output</td></tr><tr><td><code>*/source/Top_Level.vhd</code></td><td>—</td><td><code>Sound</code> instance in the five machines, replacing <code>Tone &lt;= INACTIF</code></td></tr><tr><td><code>doc/simulation/tb_sound.vhd</code></td><td>145</td><td>Test bench: Z80 writes, recording at 50 kHz</td></tr><tr><td><code>doc/analyse_son.py</code></td><td>117</td><td>WAV files and measurements of the simulations</td></tr></tbody></table></div>
+<p>Three sources were used:</p>
+<ul><li>the <strong>"HECTOR HRX – AUDIO" schematic</strong> (page 16 of the HRX schematic set), for the wiring and the component values;</li><li>the <strong>TI data sheet</strong> of the SN76477 (<code>SN76477.pdf</code>), for the equations and the function tables;</li><li>the <strong>MAME model</strong> (<code>src/devices/sound/sn76477.cpp</code>), built from measurements on real chips, for the internal thresholds, the gain tables and the noise generator. MAME's Hector driver (<code>src/mame/hec2hrp/</code>) was used for comparison, but several of its component values contradict the schematic (§ 9).</li></ul>
+<h2 id="2-overview">2. Overview</h2>
+<figure id="figure-1"><img src="figures/01_chaine.png" alt="Sound chain: from the Z80 to the buzzer" loading="lazy"><figcaption>Figure 1 — Sound chain: from the Z80 to the buzzer</figcaption></figure>
+<p>The Z80 writes into two 74LS259 addressable latches that hold 16 control bits, Au0 to Au15, the "audio bus". These bits add a capacitor, put a resistor in parallel or drive an SN76477 pin directly. The chip's mixer is selected by three bits of register $3000, and the 1-bit sound by bit 7 of register $1800. The SN76477 output and the 1-bit sound are summed, then a 1-bit pulse-density output at 50 MHz drives the passive buzzer connected to <code>Tone</code> (pin JA1 of the Basys 3).</p>
+<h2 id="3-control-by-the-z80">3. Control by the Z80</h2>
+<h3 id="3-1-registers-au0-to-au15">3.1 Registers Au0 to Au15</h3>
+<p>The two 74LS259 are enabled by a memory write at $2000 or $2800. Input C receives A11, inputs A and B receive A0 and A1, the data of the first latch is D7 and that of the second D6:</p>
+<div class="table"><table><thead><tr><th>Write</th><th>Bit D7</th><th>Bit D6</th></tr></thead><tbody><tr><td>$2000 + n (n = 0…3)</td><td>Au n</td><td>Au 8+n</td></tr><tr><td>$2800 + n (n = 0…3)</td><td>Au 4+n</td><td>Au 12+n</td></tr></tbody></table></div>
+<p><code>HectorSound</code> reproduces this decoding (<code>HectorSound.vhd:279</code> and <code>:294</code>): any write in the $2000-$2FFF area is taken into account, A11 selects the half, A1-A0 the output. At start-up the registers hold $4000: only Au14 (inhibit) is 1, the chip is silent until the ROM's first write.</p>
+<h3 id="3-2-controlled-components">3.2 Controlled components</h3>
+<p>Capacitors are added by an open-collector 7406 inverter when the bit is 1; resistors are put in parallel by a 1N4148 diode when the bit is 0.</p>
+<div class="table"><table><thead><tr><th>Bit</th><th>Function (pin)</th><th>Bit at 0</th><th>Bit at 1</th></tr></thead><tbody><tr><td>Au0</td><td>attack/decay capacitor (8)</td><td>0.47 µF</td><td>1.47 µF</td></tr><tr><td>Au1</td><td>SLF capacitor (21)</td><td>0.1 µF</td><td>1.1 µF</td></tr><tr><td>Au2</td><td>VCO capacitor (17)</td><td>47 nF</td><td>517 nF</td></tr><tr><td>Au3</td><td>noise filter capacitor (6)</td><td>390 pF</td><td>0.47 µF</td></tr><tr><td>Au4</td><td>noise filter resistor (5)</td><td>76.7 k (330 k ∥ 100 k)</td><td>330 k</td></tr><tr><td>Au5</td><td>amplitude (11)</td><td>normal volume</td><td>reduced volume (hypothesis, § 9)</td></tr><tr><td>Au6</td><td>envelope select 1 (1)</td><td>0</td><td>1</td></tr><tr><td>Au7</td><td>envelope select 2 (28)</td><td>0</td><td>1</td></tr><tr><td>Au8</td><td>attack resistor (10)</td><td>32.1 k (180 k ∥ 39 k)</td><td>180 k</td></tr><tr><td>Au9</td><td>decay resistor (7)</td><td>142.3 k (680 k ∥ 180 k)</td><td>680 k</td></tr><tr><td>Au10</td><td>SLF resistor (20)</td><td>37.3 k (180 k ∥ 47 k)</td><td>180 k</td></tr><tr><td>Au11</td><td>VCO resistor (18)</td><td>193.5 k (1 M ∥ 240 k)</td><td>1 M</td></tr><tr><td>Au12</td><td>VCO select (22)</td><td>external control</td><td>control by the SLF</td></tr><tr><td>Au13</td><td>one-shot capacitor (23)</td><td>one-shot free</td><td>one-shot ended</td></tr><tr><td>Au14</td><td>inhibit (9)</td><td>sound on</td><td>sound off</td></tr><tr><td>Au15</td><td>VCO control (16) and pitch (19)</td><td>0 V</td><td>1.41 V (6 ms filter)</td></tr></tbody></table></div>
+<p>Fixed resistors: noise clock 47 k (pin 4), feedback 100 k (pin 12).</p>
+<p>Au15 goes through a 15 k / 10 k divider loaded by 1 µF: the VCO control voltage rises or falls with a 6 ms time constant, which gives an audible glide between two notes (§ 4.2, figure 4). The pitch pin (19) receives the same voltage through 10 k: the VCO duty cycle, 50 % × V19 / V16, is always 50 %.</p>
+<h3 id="3-3-mixer-and-1-bit-sound">3.3 Mixer and 1-bit sound</h3>
+<p>The mixer is set by bits 0 to 2 of a write at $3000, the same register as the keyboard and joystick selection (bits 3 to 7). According to MAME, measured on an HRX: A = bit 2, B = bit 0, C = bit 1 (<code>HectorSound.vhd:353</code>).</p>
+<p>The 1-bit sound is bit 7 of the write at $1800 (colour register B, of which the VDU only uses bits 0 to 6). It drives a 7406 that pulls to ground a 10 k / 10 k divider connected to the loudspeaker: 2.5 V level when the bit is 0, 0 V when it is 1.</p>
+<h2 id="4-the-sn76477">4. The SN76477</h2>
+<p>The SN76477 is analog: every timing comes from an external capacitor charged or discharged by a current set by an external resistor. The model follows MAME's: each capacitor is an <strong>integrator</strong> whose voltage moves by a fixed step per sample, between two thresholds.</p>
+<h3 id="4-1-super-low-frequency-oscillator-slf">4.1 Super-low-frequency oscillator (SLF)</h3>
+<p>The SLF capacitor swings between 0.33 V and 2.37 V. Charge and discharge last 0.5885·R·C + 1.3 ms and 0.5413·R·C + 1.34 ms (data sheet: f ≈ 0.64 / R·C). The SLF feeds a square wave to the mixer and its triangle to the VCO.</p>
+<div class="table"><table><thead><tr><th>Au10</th><th>Au1</th><th>R</th><th>C</th><th>Frequency</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>37.3 k</td><td>0.1 µF</td><td>145.9 Hz</td></tr><tr><td>0</td><td>1</td><td>37.3 k</td><td>1.1 µF</td><td>20.4 Hz</td></tr><tr><td>1</td><td>0</td><td>180 k</td><td>0.1 µF</td><td>43.5 Hz</td></tr><tr><td>1</td><td>1</td><td>180 k</td><td>1.1 µF</td><td>4.4 Hz</td></tr></tbody></table></div>
+<h3 id="4-2-voltage-controlled-oscillator-vco">4.2 Voltage-controlled oscillator (VCO)</h3>
+<p>The VCO capacitor rises from 0.33 V to a ceiling equal to the control voltage + 0.35 V, then falls back. The higher the voltage, the larger the swing and the lower the frequency. The control comes from pin 16 (Au15, Au12 = 0) or from the SLF triangle (Au12 = 1), which gives a siren. The data sheet limits the range to about 10:1; the model therefore bounds the ceiling at 0.569 V, i.e. a maximum frequency of 10 × fmin (<code>SN76477.vhd:102</code>).</p>
+<figure id="figure-2"><img src="figures/02_vco.png" alt="VCO frequency versus control voltage, for the four component combinations" loading="lazy"><figcaption>Figure 2 — VCO frequency versus control voltage, for the four component combinations</figcaption></figure>
+<div class="table"><table><thead><tr><th>Au11</th><th>Au2</th><th>fmin = 0.64 / RC</th><th>Au15 = 0</th><th>Au15 = 1</th><th>Siren (SLF)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>70.4 Hz</td><td>703.5 Hz</td><td>117.6 Hz</td><td>70 to 480 Hz</td></tr><tr><td>0</td><td>1</td><td>6.4 Hz</td><td>64.0 Hz</td><td>10.7 Hz</td><td>6.4 to 43.7 Hz</td></tr><tr><td>1</td><td>0</td><td>13.6 Hz</td><td>136.2 Hz</td><td>22.8 Hz</td><td>13.6 to 93 Hz</td></tr><tr><td>1</td><td>1</td><td>1.2 Hz</td><td>12.4 Hz</td><td>2.1 Hz</td><td>1.2 to 8.5 Hz</td></tr></tbody></table></div>
+<figure id="figure-3"><img src="figures/03_sirene.png" alt="Simulated siren: VCO driven by the SLF at 4.4 Hz" loading="lazy"><figcaption>Figure 3 — Simulated siren: VCO driven by the SLF at 4.4 Hz</figcaption></figure>
+<figure id="figure-4"><img src="figures/04_glissement.png" alt="Frequency glide when Au15 goes to 1 (6 ms RC filter)" loading="lazy"><figcaption>Figure 4 — Frequency glide when Au15 goes to 1 (6 ms RC filter)</figcaption></figure>
+<h3 id="4-3-noise">4.3 Noise</h3>
+<p>The noise comes from a 31-bit shift register (feedback bit 28 ⊕ bit 0, protected against lock-up at zero), clocked by the internal noise clock. With 47 k, MAME's measured law, f = 339.1·10⁶ × R^-0.8849, gives 24,888 Hz. The noise bit charges or discharges the filter capacitor between 0 and 5 V; a hysteresis comparator (3.35 V / 0.74 V) derives the filtered noise from it. The cut-off frequency, 1.28 / R·C according to the data sheet, is 42.8 kHz, 35.5 Hz, 9.9 kHz or 8.2 Hz depending on Au4 and Au3: from high-pitched hiss to rumble.</p>
+<h3 id="4-4-mixer">4.4 Mixer</h3>
+<p>The mixer is a logical AND of the selected generators (data sheet, table 2):</p>
+<div class="table"><table><thead><tr><th>C B A</th><th>Output</th><th>C B A</th><th>Output</th></tr></thead><tbody><tr><td>0 0 0</td><td>VCO</td><td>1 0 0</td><td>SLF · noise</td></tr><tr><td>0 0 1</td><td>SLF</td><td>1 0 1</td><td>SLF · VCO · noise</td></tr><tr><td>0 1 0</td><td>noise</td><td>1 1 0</td><td>SLF · VCO</td></tr><tr><td>0 1 1</td><td>VCO · noise</td><td>1 1 1</td><td>inhibited</td></tr></tbody></table></div>
+<h3 id="4-5-envelopes-attack-and-decay">4.5 Envelopes, attack and decay</h3>
+<p>The envelope (data sheet, table 3) controls the charge of the attack/decay capacitor, which sets the output amplitude:</p>
+<div class="table"><table><thead><tr><th>E2 E1 (Au7 Au6)</th><th>Envelope</th><th>The capacitor charges during…</th></tr></thead><tbody><tr><td>0 0</td><td>VCO</td><td>the high state of the VCO</td></tr><tr><td>0 1</td><td>one-shot</td><td>the one-shot pulse</td></tr><tr><td>1 0</td><td>mixer only</td><td>all the time (no decay)</td></tr><tr><td>1 1</td><td>alternating VCO</td><td>one VCO high state out of two</td></tr></tbody></table></div>
+<p>The capacitor rises towards 4.44 V at the rate 4.44 / (Ra·C) and falls at 4.44 / (Rd·C). A falling edge of the inhibit (Au14 from 1 to 0) resets the capacitor and triggers the one-shot. On the Hector, the one-shot resistor pin is not wired: the one-shot lasts as long as Au13 stays at 0, and stops as soon as the program sets Au13 to 1, which forces pin 23 high (data sheet, § 7).</p>
+<div class="table"><table><thead><tr><th>Au0</th><th>Attack (Au8 = 0 / 1)</th><th>Decay (Au9 = 0 / 1)</th></tr></thead><tbody><tr><td>0</td><td>15.1 ms / 84.6 ms</td><td>66.9 ms / 319.6 ms</td></tr><tr><td>1</td><td>47.1 ms / 264.6 ms</td><td>209.2 ms / 999.6 ms</td></tr></tbody></table></div>
+<figure id="figure-5"><img src="figures/05_enveloppes.png" alt="Simulated envelopes: noise with one-shot, noise gated by the VCO" loading="lazy"><figcaption>Figure 5 — Simulated envelopes: noise with one-shot, noise gated by the VCO</figcaption></figure>
+<h3 id="4-6-output-stage">4.6 Output stage</h3>
+<p>The output swings around 2.57 V. Its deviation depends on the envelope capacitor voltage, through MAME's measured gain tables (45 values from 0 to 4.4 V), and on the ratio of the feedback and amplitude resistors: 3.818 × Rf / Ra + 0.03. It is clipped at 3.51 V and 0.715 V (<code>SN76477.vhd:148</code>). Below 0.9 V of envelope the gain is zero: the sound dies before the capacitor is empty, hence 53 ms of sound for a 67 ms decay. When the chip is inhibited, the output stays at the centre.</p>
+<figure id="figure-6"><img src="figures/06_gain.png" alt="Output levels versus envelope capacitor voltage" loading="lazy"><figcaption>Figure 6 — Output levels versus envelope capacitor voltage</figcaption></figure>
+<h2 id="5-vhdl-implementation">5. VHDL implementation</h2>
+<h3 id="5-1-arithmetic">5.1 Arithmetic</h3>
+<p>Voltages are 31-bit integers; 1 LSB is 4 nV, i.e. 250,000,000 per volt. A sample is computed every microsecond (<code>Tick</code>, 1 MHz). The step of each capacitor, rate / 1 MHz, is computed at elaboration by real-valued functions from the R and C values: for each generator, four constants cover the four combinations of the two bits involved. The smallest step (slow decay, 4.4 µV) is still 1,110 LSB, i.e. a rounding error of 0.1 %.</p>
+<h3 id="5-2-computation-in-eight-steps">5.2 Computation in eight steps</h3>
+<p>A first version computed the whole sample in one 50 MHz cycle: 50 logic levels, 8.3 ns too slow. Yet a sample has 50 cycles available. The computation is therefore split into eight steps, one per cycle, each limited to one addition and one comparison (<code>SN76477.vhd:215</code> to <code>:401</code>):</p>
+<div class="table"><table><thead><tr><th>Step</th><th>Work</th></tr></thead><tbody><tr><td>0</td><td>inhibit edge, one-shot, SLF</td></tr><tr><td>1</td><td>VCO ceiling (pin 16 or SLF)</td></tr><tr><td>2</td><td>VCO capacitor, alternating flip-flop</td></tr><tr><td>3</td><td>noise clock and shift register</td></tr><tr><td>4</td><td>noise filter, envelope choice</td></tr><tr><td>5</td><td>attack/decay capacitor, mixer</td></tr><tr><td>6</td><td>gain table index (product by 1/0.1 V in a DSP)</td></tr><tr><td>7</td><td>output level</td></tr></tbody></table></div>
+<p>The audio measurements are identical to those of the one-cycle version (mean deviation of 31 LSB on a 10,800 LSB signal, due to a one-sample shift on a few edges).</p>
+<h3 id="5-3-output-to-the-buzzer">5.3 Output to the buzzer</h3>
+<p><code>HectorSound</code> adds the SN76477 output (in millivolts) and the 1-bit sound (2.5 V), then applies a first-order 19 Hz high-pass filter, which plays the role of the loudspeaker coupling capacitors. This filter is a mere shift: y = (y + x − x₋₁) × (1 − 2⁻¹³) (<code>HectorSound.vhd:409</code>). The 16-bit sample feeds a first-order sigma-delta modulator at 50 MHz (<code>HectorSound.vhd:422</code>), whose carry is output on <code>Tone</code>. The passive buzzer filters the modulation itself.</p>
+<h2 id="6-integration-into-the-machines">6. Integration into the machines</h2>
+<p>The same <code>Sound : entity work.HectorSound</code> block replaces <code>Tone &lt;= INACTIF</code> in the five Top_Levels. It receives the Z80 address and data buses, <code>MREQ_n</code>, <code>WR_n</code>, the write at $3000 (<code>Wr_IO</code>) and the one at $1800 (<code>REG_COLOURB</code>), and returns nothing to the processor: it cannot disturb the machine. Both files were added to the five Vivado projects. The sound wiring is the same on all Hector machines (MAME confirms that no variant changes it).</p>
+<div class="table"><table><thead><tr><th>Resource</th><th>Value</th></tr></thead><tbody><tr><td>LUT</td><td>1,539 (7.4 % of the XC7A35T)</td></tr><tr><td>Registers</td><td>381</td></tr><tr><td>DSP</td><td>2</td></tr><tr><td>Timing</td><td>+3.9 ns on the worst path of the block after synthesis; full implementation of the five machines without violation</td></tr></tbody></table></div>
+<h2 id="7-verification">7. Verification</h2>
+<h3 id="7-1-simulation">7.1 Simulation</h3>
+<p>The test bench <code>tb_sound.vhd</code> mimics the Z80 writes (200 ns <code>MREQ_n</code>/<code>WR_n</code> cycles), sets the registers for five typical sounds, then records the output at 50 kHz. <code>analyse_son.py</code> derives WAV files (<code>doc/simulation/son/</code>) and the measurements:</p>
+<div class="table"><table><thead><tr><th>Scenario</th><th>Setting</th><th>Expected</th><th>Measured</th></tr></thead><tbody><tr><td>1</td><td>steady VCO, mixer only, Au15 from 0 to 1</td><td>703.5 Hz then 117.6 Hz</td><td>703.2 Hz then 117.6 Hz</td></tr><tr><td>2</td><td>siren: VCO driven by the slow SLF</td><td>70 to 480 Hz, 226 ms period</td><td>74 to 454 Hz, 229 ms period</td></tr><tr><td>3</td><td>noise, one-shot, ended by Au13</td><td>plateau in 5.4 ms (output clipped from 1.6 V of envelope), silent 53 ms after the end</td><td>plateau in 5 ms (10 to 90 %), silent after 55 ms</td></tr><tr><td>4</td><td>1-bit sound at 1 kHz</td><td>1,000 Hz</td><td>999.5 Hz</td></tr><tr><td>5</td><td>noise gated by a slow VCO</td><td>12.4 Hz (80.7 ms)</td><td>envelope modulated every 80 ms</td></tr></tbody></table></div>
+<p>The siren extremes are slightly inside the expected range because the frequency is measured over whole periods, which average the peaks.</p>
+<h3 id="7-2-synthesis-and-board">7.2 Synthesis and board</h3>
+<p>The five machines synthesise and implement with the sound, without timing violation. On the board, the five machines were rebuilt and tried on 29/11: the sound works, with the passive buzzer on JA1.</p>
+<h2 id="8-sound-files">8. Sound files</h2>
+<p>The five scenarios of § 7.1 can be listened to below (WAV, 50 kHz, 16 bits, mono). They are the 16-bit sample of <code>HectorSound</code> computed in simulation, after the 19 Hz high-pass filter and before the 1-bit modulator: the buzzer itself is not included.</p>
+<div class="table"><table><thead><tr><th>Scenario</th><th>Sound</th></tr></thead><tbody><tr><td>1 — steady VCO, mixer only, Au15 from 0 to 1 (703 Hz then 118 Hz)</td><td><audio controls preload="none" src="audio/1_vco_fixe.wav"></audio> <a href="audio/1_vco_fixe.wav">1_vco_fixe.wav</a></td></tr><tr><td>2 — siren: VCO driven by the slow SLF (70 to 480 Hz)</td><td><audio controls preload="none" src="audio/2_sirene_slf.wav"></audio> <a href="audio/2_sirene_slf.wav">2_sirene_slf.wav</a></td></tr><tr><td>3 — noise with one-shot, ended by Au13</td><td><audio controls preload="none" src="audio/3_bruit_oneshot.wav"></audio> <a href="audio/3_bruit_oneshot.wav">3_bruit_oneshot.wav</a></td></tr><tr><td>4 — 1-bit sound at 1 kHz</td><td><audio controls preload="none" src="audio/4_son_1bit.wav"></audio> <a href="audio/4_son_1bit.wav">4_son_1bit.wav</a></td></tr><tr><td>5 — noise gated by a slow VCO (12.4 Hz)</td><td><audio controls preload="none" src="audio/5_bruit_vco.wav"></audio> <a href="audio/5_bruit_vco.wav">5_bruit_vco.wav</a></td></tr></tbody></table></div>
+<h2 id="9-differences-and-hypotheses">9. Differences and hypotheses</h2>
+<ul><li><strong>MAME values.</strong> MAME's Hector driver assigns Au9 to the SLF, Au10 to the VCO and Au11 to the decay; the schematic connects Au9 to the decay, Au10 to the SLF and Au11 to the VCO. It also gives 47 nF / 580 nF for the VCO (schematic: 47 nF / 517 nF), 0.39 µF / 8.6 µF and 1.76 k / 3.3 k for the noise filter (schematic: 390 pF / 0.47 µF and 76.7 k / 330 k) and 252 k for the decay (schematic: 142.3 k). The schematic was followed everywhere.</li><li><strong>VCO ceiling.</strong> MAME does not bound the ceiling: at 0 V of control its swing drops to 20 mV and the frequency rises to 120 × fmin. The data sheet announces a range of about 10:1; the model therefore bounds the frequency at 10 × fmin.</li><li><strong>Au5.</strong> The scan of the network linking Au5 and the "validation de sortie B.F." (audio output enable) to the amplitude pin is hard to read. Au5 = 1 is modelled as a 250 k amplitude resistor instead of 100 k, i.e. a reduced volume, in the same direction as MAME.</li><li><strong>Mixer.</strong> The schematic names the inputs Mix1 to Mix3 without saying which bits drive them; the assignment A = bit 2, B = bit 0, C = bit 1 of $3000 is the one MAME gives as measured on an HRX.</li><li><strong>One-shot.</strong> With no timing resistor, the one-shot has no duration of its own: it lasts until Au13 goes to 1, or until the inhibit goes high again.</li><li><strong>Start-up state.</strong> The 74LS259 have no reset on the schematic. The model starts with Au14 = 1 (silent); the MX80 ROM sets the sound right at start-up anyway (<code>LD A,40</code> then <code>LD (2802),A</code>, which sets Au14 to 1).</li><li><strong>1-bit sound.</strong> The level (2.5 V when bit 7 is 0) follows the 10 k / 10 k divider of the schematic and the direction given by MAME.</li></ul>
+<footer>Hector sound generator for FPGA — documentation by D. Laurens. Part of the Micronique Hector FPGA emulation (branch <code>micronique</code>) of the FPGA-Emulator project. <a href="../">Micronique VDU documentation</a> · <a href="../../">EF9345 core documentation</a> · <a href="../../dragon32/">Dragon 32 SAM and VDG documentation</a> · <a href="../../colecovision/">ColecoVision TMS9928A VDP documentation</a>.</footer>
+</main>
+</div>
+</body>
+</html>
