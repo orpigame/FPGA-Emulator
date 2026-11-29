@@ -1,0 +1,30 @@
+# ROMs: copyrighted contents, never distributed
+ROM.VHD
+ROM_DBG.VHD
+MX40C_PAGE*.VHD
+MX80C_PAGE*.VHD
+*.coe
+*.mem
+*.mif
+*.bin
+*.rom
+*.i64
+BUILD ROM/
+Documentations/
+
+# Vivado
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/
+*.dcp
+*.jou
+*.log
+*.str
+*.backup.*
+webtalk*
+usage_statistics_webtalk.*
