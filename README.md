@@ -1,10 +1,10 @@
-# Matra Alice 32, Philips VG5000, Dragon 32 and ColecoVision emulation on FPGA
+# Matra Alice 32, Philips VG5000, Dragon 32, ColecoVision and Micronique Hector emulation on FPGA
 
 ## The project
 
-This project brings back four machines of the early 1980s: three home
-computers and a games console. Two French computers are built around the same
-display processor, the **Thomson EF9345**:
+This project brings back machines of the early 1980s: eight home computers
+and a games console. Two French computers are built around the same display
+processor, the **Thomson EF9345**:
 
 * the **Matra Alice 32**, based on a Motorola **MC6803** microcontroller;
 * the **Philips VG5000**, based on a **Z80**.
@@ -18,6 +18,11 @@ The fourth one, the **ColecoVision** (Coleco, 1982), is a games console built
 around a **Z80**, the **Texas Instruments TMS9928A** video display processor
 and the **SN76489** sound generator.
 
+Finally, the French **Micronique Hector** range adds five computers: the
+**Hector I**, **HR+**, **HRX**, **MX40** and **MX80**, built around a **Z80**,
+a video controller made of standard logic on the original boards, and the
+**Texas Instruments SN76477** complex sound generator.
+
 Each machine is entirely described in VHDL and runs on a single FPGA board.
 The EF9345 is a VHDL core written for this project: it reproduces the behaviour
 of the original chip (AS/DS bus, registers R0 to R7, commands, character
@@ -25,7 +30,9 @@ attributes) and produces an **XGA 1024 x 768 at 60 Hz** picture, which can be
 shown on any VGA monitor. The SAM and the VDG of the Dragon 32 are also VHDL
 cores written for this project; the VDG produces a **VGA 640 x 480 at 60 Hz**
 picture. The TMS9928A of the ColecoVision is a VHDL core written for this
-project too, with a **VGA 640 x 480 at 60 Hz** picture.
+project too, with a **VGA 640 x 480 at 60 Hz** picture, and so is the video
+controller (VDU) shared by the five Hector machines, which adapts to every
+Hector display mode on a **VGA 640 x 480 at 60 Hz** picture.
 
 Around the processor and the display circuit, each machine has:
 
@@ -37,7 +44,9 @@ Around the processor and the display circuit, each machine has:
 
 The Dragon 32 also uses a **USB mouse as its joystick**. On the ColecoVision,
 the PS/2 keyboard plays the part of the **controller**, and the serial link
-loads the **cartridge** (`.rom` or `.bin` image).
+loads the **cartridge** (`.rom` or `.bin` image). The Hector machines model
+their **SN76477** sound generator from the original schematic, and emulate
+their two joysticks on the keyboard.
 
 ## Repository branches
 
@@ -49,10 +58,12 @@ loads the **cartridge** (`.rom` or `.bin` image).
 | `vg5000` | The **Philips VG5000** project: VHDL sources, constraints, simulation and ready-to-load bitstream (`VG5000.bit`) |
 | `dragon32` | The **Dragon 32** project: VHDL sources (6809, SAM, VDG, PIAs, mouse), constraints, simulation, ready-to-load bitstream (`Dragon32.bit`) |
 | `colecovision` | The **ColecoVision** project: VHDL sources (Z80, TMS9928A, SN76489, cartridge loader), constraints, simulation, ready-to-load bitstream (`Colecovision.bit`) |
-| `gh-pages` | The documentation as a website, published with GitHub Pages: the **EF9345 core** (https://orpigame.github.io/FPGA-Emulator/), the **Dragon 32 SAM and VDG** (https://orpigame.github.io/FPGA-Emulator/dragon32/) and the **ColecoVision TMS9928A VDP** (https://orpigame.github.io/FPGA-Emulator/colecovision/) |
+| `micronique` | The **Micronique Hector** projects (Hector I, HR+, HRX, MX40, MX80): VHDL sources (Z80, shared VDU, SN76477 sound generator), constraints, simulation, ready-to-load bitstreams (`Hector1.bit`, `HectorHRplus.bit`, `HectorHRX.bit`, `HectorMX40.bit`, `HectorMX80.bit`) |
+| `gh-pages` | The documentation as a website, published with GitHub Pages: the **EF9345 core** (https://orpigame.github.io/FPGA-Emulator/), the **Dragon 32 SAM and VDG** (https://orpigame.github.io/FPGA-Emulator/dragon32/) the **ColecoVision TMS9928A VDP** (https://orpigame.github.io/FPGA-Emulator/colecovision/) the **Micronique VDU** (https://orpigame.github.io/FPGA-Emulator/micronique/) and the **Hector sound generator** (https://orpigame.github.io/FPGA-Emulator/micronique/sound/) |
 
-> **ROMs not included.** The system ROMs of the computers, the ColecoVision
-> BIOS, the EF9345 character ROMs and the MC6847 character ROM contain
+> **ROMs not included.** The system ROMs of the computers (including the
+> Hector ROMs), the ColecoVision BIOS, the EF9345 character ROMs and the MC6847
+> character ROM contain
 > copyrighted data: they
 > are **not distributed** in this repository. Each branch lists the ROM files to
 > provide, with their entity names and ports, in its own README.
@@ -73,6 +84,13 @@ stages, separated by interruptions of months and sometimes years.
 * **2016: the Philips VG5000.** The first complete machine is built around
   the core: address decoding in January 2016, top level in May 2016, with a
   Z80, a PS/2 keyboard, sound and tape loading through a serial link.
+* **2016 - 2018: the Micronique Hector range.** The Hector I starts in November
+  2016, reusing the Z80, the PS/2 keyboard and the serial link of the earlier
+  machines. In January 2017 comes a single video controller designed to serve
+  every Hector, then the HR+, HRX, MX40 and MX80 follow until January 2018,
+  with their bank switching and ROM pages and their tape routines patched for
+  the serial link. With no original machine to compare with, the SN76477
+  sound generator is left aside.
 * **The long pauses.** The project was then set aside several times, for months
   and sometimes years. Each restart meant going back into a design whose
   details had faded with time.
@@ -104,8 +122,15 @@ stages, separated by interruptions of months and sometimes years.
   sprites, the frame interrupt, the status flags, the undocumented modes, the
   CPU interface and the palette are fixed, simulated and validated on the
   board.
+* **29 November 2026: the Micronique Hector completed.** The range is
+  finished with, above all, the sound: the SN76477 is modelled block by block
+  from the Texas Instruments data sheet, with the component values read on the
+  Hector HRX schematic, together with the 1-bit sound. A few bugs are fixed on
+  the way (cassette loads that restarted the machine, solved by timing all the
+  clock domains; frame interrupt; latch-free address decoders; arrow keys),
+  then the five machines are validated on the board.
 
-Today, the three computers start their original BASIC and the ColecoVision
+Today, the computers start their original BASIC or ROM, and the ColecoVision
 runs its cartridges. The Alice, the VG5000 and the ColecoVision run the games
 of the period, as shown at the end of this document.
 
@@ -139,7 +164,8 @@ USB host connector (mouse) and the SW0 and SW1 switches, not shown here.*
 | Pmod **JC** | JC1 | K17 | `Ps2_Data` | PS/2 keyboard data |
 | Pmod **JC** | JC3 | N17 | `Ps2_Clk` | PS/2 keyboard clock |
 | Pmod **JC** | JC5 / JC6 | — | GND / VCC 3.3 V | PS/2 module supply |
-| **BTNC** push button (centre) | — | U18 | `Reset` | Reset, Matra Alice, Dragon 32 and ColecoVision |
+| **BTNC** push button (centre) | — | U18 | `Reset` | Reset, Matra Alice, Dragon 32, ColecoVision and Hector |
+| **LD0** / **LD1** LEDs | — | U16 / E19 | `LED0` / `LED1` | Joystick activity / HR mode, Hector only |
 | **USB host** (USB HID) | — | C17 / B17 | `SCLK_Mouse` / `Dout_Mouse` | USB mouse, Dragon 32 only |
 | **SW0** switch | — | V17 | `sw0` | Sound on / off, Dragon 32 only |
 | **SW1** switch | — | V16 | `sw1` | Joystick (mouse) on / off, Dragon 32 only |
@@ -431,3 +457,28 @@ one. The game is then sent from the PC with K7TapeRecorder.*
 ![ColecoVision: Popeye](docs/images/colecovision_6_popeye.jpg)
 
 *Popeye (Parker Brothers, 1983).*
+
+## Micronique Hector
+
+The Micronique projects (branch `micronique`) reproduce the five computers of
+the Hector range, which share the same building blocks:
+
+* a **Z80** processor at 1.786 MHz in low resolution or 5 MHz in high
+  resolution, switched with the display mode as on the original machines;
+* a single **video controller (VDU)** for the five machines: low resolution
+  112 x 77 (Hector I), high resolution 240 x 224 (HR+, HRX, MX40, MX80) and
+  80 columns 480 x 224 (MX80), four colours set by two colour registers,
+  half-tone, in a centred window of a VGA 640 x 480 picture;
+* the memory map of each machine: two video memories on the HR+, paged program
+  RAM on the HRX, three ROM pages on the MX40 and MX80;
+* the **Texas Instruments SN76477** sound generator, whose 16 control bits
+  switch its resistors and capacitors exactly as on the Hector schematic, and
+  the 1-bit sound, on a passive buzzer;
+* a PS/2 keyboard translated into the Hector keyboard matrix, with the two
+  joysticks, their fire buttons and potentiometers, and tape loading over the
+  serial link with K7TapeRecorder (`.K7` tapes).
+
+The operation of the video controller, machine by machine, is described on the
+documentation website: https://orpigame.github.io/FPGA-Emulator/micronique/,
+and the SN76477 sound generator on
+https://orpigame.github.io/FPGA-Emulator/micronique/sound/.
