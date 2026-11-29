@@ -13,6 +13,7 @@ recorder. Developer: **D. Laurens**.
 | Repository | Machines | Main chips | Documentation website |
 |---|---|---|---|
 | [**Alice32-inside-FPGA**](https://github.com/orpigame/Alice32-inside-FPGA) | Matra Alice 32 | MC6803, Thomson **EF9345** | [EF9345 core](https://orpigame.github.io/Alice32-inside-FPGA/) |
+| [**Alice4K-inside-FPGA**](https://github.com/orpigame/Alice4K-inside-FPGA) | Matra Alice (4 KB) | MC6803, **MC6847 VDG** | [Alice 4K and VDG](https://orpigame.github.io/Alice4K-inside-FPGA/) |
 | [**VG5000-inside-FPGA**](https://github.com/orpigame/VG5000-inside-FPGA) | Philips VG5000 | Z80, Thomson **EF9345** | [EF9345 core](https://orpigame.github.io/VG5000-inside-FPGA/) |
 | [**Dragon32-inside-FPGA**](https://github.com/orpigame/Dragon32-inside-FPGA) | Dragon 32 | 6809, **MC6883 SAM**, **MC6847 VDG** | [SAM and VDG](https://orpigame.github.io/Dragon32-inside-FPGA/) |
 | [**VZ200-inside-FPGA**](https://github.com/orpigame/VZ200-inside-FPGA) | VTech VZ200 (Laser 200) | Z80, **MC6847 VDG** | [VZ200 and VDG](https://orpigame.github.io/VZ200-inside-FPGA/) |
