@@ -15,6 +15,7 @@ recorder. Developer: **D. Laurens**.
 | [**Alice32-inside-FPGA**](https://github.com/orpigame/Alice32-inside-FPGA) | Matra Alice 32 | MC6803, Thomson **EF9345** | [EF9345 core](https://orpigame.github.io/Alice32-inside-FPGA/) |
 | [**VG5000-inside-FPGA**](https://github.com/orpigame/VG5000-inside-FPGA) | Philips VG5000 | Z80, Thomson **EF9345** | [EF9345 core](https://orpigame.github.io/VG5000-inside-FPGA/) |
 | [**Dragon32-inside-FPGA**](https://github.com/orpigame/Dragon32-inside-FPGA) | Dragon 32 | 6809, **MC6883 SAM**, **MC6847 VDG** | [SAM and VDG](https://orpigame.github.io/Dragon32-inside-FPGA/) |
+| [**VZ200-inside-FPGA**](https://github.com/orpigame/VZ200-inside-FPGA) | VTech VZ200 (Laser 200) | Z80, **MC6847 VDG** | [VZ200 and VDG](https://orpigame.github.io/VZ200-inside-FPGA/) |
 | [**ColecoVision-inside-FPGA**](https://github.com/orpigame/ColecoVision-inside-FPGA) | ColecoVision | Z80, **TMS9928A**, SN76489 | [TMS9928A VDP](https://orpigame.github.io/ColecoVision-inside-FPGA/) |
 | [**Hector-inside-FPGA**](https://github.com/orpigame/Hector-inside-FPGA) | Micronique Hector I, HR+, HRX, MX40, MX80 | Z80, Hector VDU, **SN76477** | [VDU](https://orpigame.github.io/Hector-inside-FPGA/) and [sound](https://orpigame.github.io/Hector-inside-FPGA/sound/) |
 
